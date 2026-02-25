@@ -1,32 +1,31 @@
 #include <iostream>
+#include <random>
 
 using namespace std;
 
 int main() {
 
-	//Define Constants 
-	const double Recipe_Yield = 48.0;
-	const double Sugar_Base = 1.5;
-	const double Butter_Base = 1.0;
-	const double Flour_Base = 2.75;
+	//Setup The Random Number Generation
+	random_device rd;
+	mt19937 gen(rd());
+	uniform_int_distribution<> distr(1, 100);
 
-	//Name Variables 
-	double desiredcookies;
-	double totalsugar, totalbutter, totalflour;
+	//Generate the Two Numbers
+	int num1 = distr(gen);
+	int num2 = distr(gen);
+	int correctAnswer = num1 + num2;
 
-	//Get Input
-	cout << "How many cookies do you want to make?";
-	cin >> desiredcookies;
+	//Display the Problem
+	cout << "Math Tutor" << endl;
+	cout << "Solve the following problem: " << endl;
+	cout << "  " << num1 << endl;
+	cout << "+ " << num2 << endl;
+	cout << "___________" << endl;
+	cout << "Press ENTER to see the solution...";
 
-	//Calculate
-	totalsugar = (Sugar_Base / Recipe_Yield) * desiredcookies;
-	totalbutter = (Butter_Base / Recipe_Yield) * desiredcookies;
-	totalflour = (Flour_Base / Recipe_Yield) * desiredcookies;
+	// Pause the Execution
+	cin.get();
 
 	//Results
-	cout << "\nTo Make " << desiredcookies << " cookies, you will need: " << endl;
-	cout << "_____________________________" << endl;
-	cout << "Sugar: " << totalsugar << " cups" << endl;
-	cout << "Butter: " << totalbutter << " cups" << endl;
-	cout << "Flour: " << totalflour << " cups" << endl;
+	cout << "The correct answer is: " << correctAnswer << endl;
 }
