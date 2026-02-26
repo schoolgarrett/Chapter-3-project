@@ -1,32 +1,33 @@
 #include <iostream>
+#include <cmath>
 
 using namespace std;
 
 int main() {
 
-	//Define Constants 
-	const double Recipe_Yield = 48.0;
-	const double Sugar_Base = 1.5;
-	const double Butter_Base = 1.0;
-	const double Flour_Base = 2.75;
+	//Define Variables 
+	double principal, rate, interest, amount;
+	int timescompounded;
 
-	//Name Variables 
-	double desiredcookies;
-	double totalsugar, totalbutter, totalflour;
+	//Get Inputs
+	cout << "Enter the principal balance: ";
+	cin >> principal;
+	cout << "Enter the annual interest rate (for example 4.25): ";
+	cin >> rate;
+	cout << "Enter the number of times the interest is compounded: ";
+	cin >> timescompounded;
 
-	//Get Input
-	cout << "How many cookies do you want to make?";
-	cin >> desiredcookies;
-
-	//Calculate
-	totalsugar = (Sugar_Base / Recipe_Yield) * desiredcookies;
-	totalbutter = (Butter_Base / Recipe_Yield) * desiredcookies;
-	totalflour = (Flour_Base / Recipe_Yield) * desiredcookies;
+	//Calculations
+	double decimalrate = rate / 100.0;
+	amount = principal * pow((1 + (decimalrate / timescompounded)), timescompounded);
+	amount = round(amount * 100) / 100.0;
+	interest = amount - principal;
 
 	//Results
-	cout << "\nTo Make " << desiredcookies << " cookies, you will need: " << endl;
-	cout << "_____________________________" << endl;
-	cout << "Sugar: " << totalsugar << " cups" << endl;
-	cout << "Butter: " << totalbutter << " cups" << endl;
-	cout << "Flour: " << totalflour << " cups" << endl;
+	cout << "\n Interest Report " << endl;
+	cout << "_________________" << endl;
+	cout << "Interest Rate: " << timescompounded << endl;
+	cout << "Principal: $" << principal << endl;
+	cout << "Interest: $" << interest << endl;
+	cout << "Amount in Savings: $" << amount << endl;
 }
